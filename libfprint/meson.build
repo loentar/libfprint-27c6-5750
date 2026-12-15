@@ -141,6 +141,18 @@ driver_sources = {
         [ 'drivers/synaptics/synaptics.c', 'drivers/synaptics/bmkt_message.c' ],
     'goodixmoc' :
         [ 'drivers/goodixmoc/goodix.c', 'drivers/goodixmoc/goodix_proto.c' ],
+    'goodix521d' :
+        [
+          'drivers/goodix521d/goodix521d.c',
+          'drivers/goodix521d/goodix_proto.c',
+          'drivers/goodix521d/goodix_otp.c',
+          'drivers/goodix521d/goodix_dac.c',
+          'drivers/goodix521d/goodix_tls.c',
+          'drivers/goodix521d/goodix_preprocess.c',
+          'drivers/goodix521d/goodix_quality.c',
+          'drivers/goodix521d/goodix_liveness.c',
+          'drivers/goodix521d/goodix_engine.c',
+        ],
     'fpcmoc' :
         [ 'drivers/fpcmoc/fpc.c' ],
     'realtek' :
@@ -157,6 +169,8 @@ helper_sources = {
     'aes3k' :
         [ 'drivers/aes3k.c' ],
     'nss' :
+        [ ],
+    'openssl' :
         [ ],
     'udev' :
         [ ],
@@ -229,6 +243,10 @@ deps = [
     gusb_dep,
     mathlib_dep,
 ] + optional_deps
+
+if 'goodix521d' in drivers
+    deps += declare_dependency (include_directories: 'drivers/goodix521d')
+endif
 
 # These are empty and only exist so that the include directories are created
 # in the build tree. This silences a build time warning.

@@ -1,4 +1,9 @@
 
+# Goodix 27c6:5750 fork
+
+This tree is a fork of libfprint with a driver for the Goodix USB fingerprint reader `27c6:5750` (GM168SEC) on Ubuntu. Build, install, and enroll steps are in [doc/goodix-5750.md](doc/goodix-5750.md).
+
+"Vibe-coded" with Grok and Composer.
 
 <div align="center">
 
